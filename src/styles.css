@@ -42,3 +42,5 @@
   body.printing-buyer .buyer-report{display:none!important}
   body.printing-buyer .buyer-report:not(.print-hidden){display:block!important}
 }
+
+.product-row-actions{display:flex;gap:6px;justify-content:flex-end;align-items:center}.create-product-below{display:flex;width:max-content;margin-top:10px}.new-bale-product-below{margin-top:8px}

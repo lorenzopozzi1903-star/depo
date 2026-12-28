@@ -9,3 +9,36 @@
 /* v4 refinements */
 .objective-by-buyer{display:flex;flex-direction:column;gap:3px;margin-top:5px;color:#aaa;font-size:10px}.objective-by-buyer span{display:block;white-space:nowrap}.objective-by-buyer b{color:#fb923c}.bale-tools{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.bale-tools .tiny-edit{font-size:10px}.bale-draft-row{display:grid;grid-template-columns:minmax(150px,2fr) minmax(110px,1fr) minmax(110px,1fr) auto;gap:9px;align-items:end;padding:12px;border:1px solid #393939;border-radius:10px;background:#111}.modal-section-title{font-size:12px;font-weight:800;color:#fb923c;margin-top:5px}.modal-hint{font-size:11px;color:#aaa;line-height:1.5}.buyer-report{border-top:1px solid #383838;padding-top:12px;margin-top:22px}.buyer-report-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.buyer-report-heading h3{margin:0}.buyer-report-heading .secondary-btn{font-size:10px}.collection-card .tiny-edit{margin:8px 5px 0 0}.collection-card .danger{display:inline-flex}
 @media(max-width:700px){.bale-draft-row{grid-template-columns:1fr 1fr}.bale-draft-row .modal-field:first-child{grid-column:1/-1}.bale-tools{width:100%;margin:5px 0 0}.bale-head{flex-wrap:wrap}.objective-by-buyer{white-space:normal}.buyer-report-heading{align-items:flex-start;flex-direction:column}}
+
+/* TEXTIL ONLINE ROSARIO · ajustes de catálogos, bultos, avisos e impresión */
+.catalog-tabs{margin:0 0 14px}
+.catalog-channel-note{padding:12px 14px;border:1px solid #4c2b19;border-radius:9px;background:#21150e;color:#c9b5a7;font-size:11px}
+.catalog-channel-note strong{color:#fb923c}
+.objective-warning{grid-column:1/-1;padding:10px 12px;border:1px solid #8a4b1b;border-radius:9px;background:#2a1a0d;color:#ffd2a8;font-size:11px;line-height:1.5}
+.objective-warning-inline{display:block;margin-top:5px;color:#ffbd82!important;font-size:10px;font-weight:800}
+.inline-create-toggle{display:inline-flex;margin-top:7px;padding:0;background:transparent;color:#fb923c;font-size:10px;font-weight:800;text-align:left}
+.new-bale-product{grid-column:1/-1;display:grid;grid-template-columns:minmax(160px,1fr) minmax(120px,.7fr) auto;gap:8px;padding:12px;border:1px dashed #70401f;border-radius:9px;background:#1a120d}
+.new-bale-product input{min-width:0;height:38px;border:1px solid #444;background:#0d0d0d;color:#fff;border-radius:7px;padding:0 10px;font:inherit;font-size:11px}
+.new-bale-product .secondary-btn{justify-content:center;white-space:nowrap}
+.bale-business-group{margin-top:22px;padding-top:16px;border-top:1px solid #363636}
+.bale-business-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.bale-business-heading h3{margin:0;color:#fb923c;font-size:15px}
+.bale-business-heading span{color:#999;font-size:11px}
+.error-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px clamp(16px,4vw,56px);padding:13px 16px;border:1px solid #713526;border-radius:10px;background:#271510;color:#ffc5a1;font-size:12px}
+.error-banner button{padding:7px 10px;border:1px solid #8a4b34;border-radius:7px;background:#3a2118;color:#ffd6c2;font-size:11px;font-weight:800}
+.toast{max-width:min(440px,calc(100vw - 32px));display:flex;align-items:center;gap:8px;border:1px solid #a6531c;box-shadow:0 12px 34px #0008}
+.confirm-dialog{width:min(440px,100%);padding:24px;border:1px solid #414141;border-radius:16px;background:#171717;box-shadow:0 24px 90px #000;}
+.confirm-dialog-mark{width:36px;height:36px;display:grid;place-items:center;border:1px solid #75401f;border-radius:10px;background:#2b190e;color:#fb923c}
+.confirm-dialog h2{margin:14px 0 8px;font-size:18px;color:#f5f5f5}
+.confirm-dialog p{margin:0;color:#bbb;font-size:12px;line-height:1.6}
+.danger-confirm-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border:1px solid #a34832;border-radius:9px;background:#702b20;color:#fff;font-size:12px;font-weight:800}
+@media(max-width:700px){.new-bale-product{grid-template-columns:1fr}.error-banner{margin-left:16px;margin-right:16px}.bale-business-heading{align-items:flex-start;flex-direction:column}}
+@media print{
+  .print-hidden{display:none!important}
+  body.printing-buyer .report-summary,
+  body.printing-buyer .report-general,
+  body.printing-buyer .report-section-title,
+  body.printing-buyer .report-bale{display:none!important}
+  body.printing-buyer .buyer-report{display:none!important}
+  body.printing-buyer .buyer-report:not(.print-hidden){display:block!important}
+}

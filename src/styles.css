@@ -86,3 +86,12 @@
   body.printing-label .label-print-sheet h2:not(:first-of-type){margin-top:11mm}
   body.printing-label .label-print-sheet p{margin:0 0 1mm;overflow-wrap:anywhere}
 }
+
+/* TEXTIL ONLINE ROSARIO v8 - planilla de control por bultos */
+@media print{
+  body.printing-report .report-print-sheet table{table-layout:fixed}
+  body.printing-report .report-print-sheet .control-check-head{width:17mm}
+  body.printing-report .report-print-sheet th:nth-child(2){width:28mm}
+  body.printing-report .report-print-sheet .control-qty{width:22mm;text-align:center}
+  body.printing-report .report-print-sheet tfoot th:nth-child(3){font-size:8pt}
+}

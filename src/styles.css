@@ -44,3 +44,45 @@
 }
 
 .product-row-actions{display:flex;gap:6px;justify-content:flex-end;align-items:center}.create-product-below{display:flex;width:max-content;margin-top:10px}.new-bale-product-below{margin-top:8px}
+
+/* TEXTIL ONLINE ROSARIO v7 */
+.page-heading-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.label-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.label-field-wide{grid-column:1/-1}
+.report-print-sheet,.label-print-sheet{display:none}
+@media(max-width:700px){.page-heading-actions{width:100%}.page-heading-actions button{flex:1}.label-form-grid{grid-template-columns:1fr}.label-field-wide{grid-column:auto}}
+@media print{
+  @page{size:A4 portrait;margin:14mm}
+  body{background:#fff!important;color:#111!important}
+  body.printing-report .topbar,
+  body.printing-report .footer,
+  body.printing-report .main>.page-heading,
+  body.printing-report .main>.collection-nav,
+  body.printing-report .main>.tabs,
+  body.printing-report .no-print{display:none!important}
+  body.printing-report .report-panel{display:block!important;background:#fff!important;border:0!important;padding:0!important;margin:0!important}
+  body.printing-report .report-print-sheet{display:block!important;color:#111!important;font-family:Arial,sans-serif;page-break-inside:avoid}
+  body.printing-report .report-print-sheet h1{font-size:17pt;font-weight:700;text-transform:uppercase;margin:0 0 5mm}
+  body.printing-report .report-print-sheet h2{font-size:11pt;font-weight:700;margin:0 0 5mm}
+  body.printing-report .report-print-sheet table{width:100%;border-collapse:collapse;font-size:9pt}
+  body.printing-report .report-print-sheet th,body.printing-report .report-print-sheet td{border:1px solid #999;padding:2.1mm 2mm;text-align:left;color:#111!important}
+  body.printing-report .report-print-sheet thead th,body.printing-report .report-print-sheet tfoot{background:#222!important;color:#fff!important}
+  body.printing-report .report-print-sheet thead th{color:#fff!important}
+  body.printing-report .report-print-sheet tfoot th{color:#fff!important}
+  body.printing-report .report-print-sheet .control-check-head{width:17mm;text-align:center}
+  body.printing-report .report-print-sheet .control-check-cell{text-align:center}
+  body.printing-report .report-print-sheet .print-checkbox{display:inline-block;width:4mm;height:4mm;border:1px solid #222;vertical-align:middle}
+  body.printing-report .report-print-sheet .control-qty{text-align:center;width:19mm}
+  body.printing-report .report-print-sheet .control-signatures{display:flex;gap:35mm;margin-top:9mm;font-size:9pt}
+  body.printing-report .report-summary,body.printing-report .report-general,body.printing-report .buyer-report-heading,body.printing-report .buyer-report>p,body.printing-report .report-section-title,body.printing-report .report-bale{display:none!important}
+  body.printing-report:not(.printing-buyer) .buyer-report{display:none!important}
+  body.printing-report.printing-buyer .report-print-sheet.general{display:none!important}
+  body.printing-report.printing-buyer .buyer-report{display:none!important}
+  body.printing-report.printing-buyer .buyer-report:not(.print-hidden){display:block!important;border:0!important;margin:0!important;padding:0!important}
+  body.printing-label .app-shell>*:not(.label-print-sheet){display:none!important}
+  body.printing-label .label-print-sheet{display:block!important;color:#111!important;background:#fff!important;font-family:Arial,sans-serif;font-size:10.5pt;line-height:1.35;padding:0}
+  body.printing-label .label-print-sheet h1{font-size:18pt;font-weight:400;margin:0 0 8mm}
+  body.printing-label .label-print-sheet h2{font-size:15pt;margin:0 0 2mm}
+  body.printing-label .label-print-sheet h2:not(:first-of-type){margin-top:11mm}
+  body.printing-label .label-print-sheet p{margin:0 0 1mm;overflow-wrap:anywhere}
+}

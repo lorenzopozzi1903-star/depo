@@ -276,9 +276,9 @@ export default function App(){
   const formatTodayReportDate=()=>new Date().toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit"});
   const renderControlSheet=(title,its,totalBales,kind="buyer")=><div className={`report-print-sheet ${kind}`}>
     <h1>{title}</h1><h2>CONTROL DE MERCADERÍA</h2>
-    <table><thead><tr><th className="control-check-head">Control</th><th>Código</th><th>Producto</th><th>Bultos</th></tr></thead>
-      <tbody>{its.filter(i=>Number(i.ready)>0).map(i=><tr key={i.id}><td className="control-check-cell"><span className="print-checkbox"></span></td><td>{i.product.code||""}</td><td>{i.product.name}</td><td className="control-qty">{fmt(i.baleCount||0)}</td></tr>)}</tbody>
-      <tfoot><tr><td></td><td></td><th>TOTAL BULTOS DECLARADOS</th><th className="control-qty">{fmt(totalBales||0)}</th></tr></tfoot>
+    <table><thead><tr><th className="control-check-head">Control</th><th className="control-code">Código</th><th className="control-product">Producto</th><th className="control-units">Unid.</th><th className="control-bales">Bultos</th></tr></thead>
+      <tbody>{its.filter(i=>Number(i.ready)>0).map(i=><tr key={i.id}><td className="control-check-cell"><span className="print-checkbox"></span></td><td>{i.product.code||""}</td><td>{i.product.name}</td><td className="control-qty">{fmt(i.ready||0)}</td><td className="control-qty">{fmt(i.baleCount||0)}</td></tr>)}</tbody>
+      <tfoot><tr><td></td><td></td><th>Total:</th><th className="control-qty">{fmt(its.reduce((sum,i)=>sum+Number(i.ready||0),0))}</th><th className="control-qty">{fmt(totalBales||0)}</th></tr></tfoot>
     </table>
     <div className="control-signatures"><span>Controló:</span><span>Firma:</span></div>
   </div>;

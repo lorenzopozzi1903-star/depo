@@ -244,12 +244,43 @@ export default function App(){
   const priceFor=i=>i.price_mode==="unit"&&i.unit_price!=null?Number(i.unit_price):i.price_mode==="bale"&&i.unit_price!=null&&i.units_per_bale?Number(i.unit_price)/Number(i.units_per_bale):null;
   const balePriceFor=i=>i.price_mode==="bale"&&i.unit_price!=null?Number(i.unit_price):i.price_mode==="unit"&&i.unit_price!=null&&i.units_per_bale?Number(i.unit_price)*Number(i.units_per_bale):null;
   const printReport=buyerId=>{
-    document.body.classList.add("printing-report");
-    document.body.classList.toggle("printing-buyer",!!buyerId);
-    document.querySelectorAll(".buyer-report").forEach(el=>el.classList.toggle("print-hidden",!!buyerId&&el.dataset.buyerId!==buyerId));
-    window.print();
-    document.body.classList.remove("printing-buyer","printing-report");
-    document.querySelectorAll(".buyer-report").forEach(el=>el.classList.remove("print-hidden"));
+    const reportNode=buyerId
+      ? document.querySelector(`.buyer-report[data-buyer-id="${CSS.escape(String(buyerId))}"] .report-print-sheet`)
+      : document.querySelector(".report-print-sheet.general");
+    if(!reportNode){window.alert("No se encontró el informe para imprimir.");return;}
+    const printWindow=window.open("","_blank","width=900,height=700");
+    if(!printWindow){window.alert("El navegador bloqueó la ventana de impresión. Permití las ventanas emergentes para este sitio.");return;}
+    const reportHtml=reportNode.outerHTML;
+    printWindow.document.open();
+    printWindow.document.write(`<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control de mercadería</title>
+<style>
+@page{size:A4 portrait;margin:18mm}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif}
+.report-print-sheet{display:block!important;width:100%;margin:0;padding:0;background:#fff;color:#111;break-inside:avoid;page-break-inside:avoid}
+.report-print-sheet h1{margin:0 0 5mm;padding:0;font-size:12pt;line-height:1.2;font-weight:700;text-transform:uppercase}
+.report-print-sheet h2{margin:0 0 4mm;padding:0;font-size:9pt;line-height:1.2;font-weight:700}
+.report-print-sheet table{width:100%;margin:0;border-collapse:collapse;table-layout:fixed;background:#fff;color:#111;font-size:7pt;line-height:1.15}
+.report-print-sheet col.control-check-col{width:4%}
+.report-print-sheet col.control-code-col{width:11%}
+.report-print-sheet col.control-product-col{width:68%}
+.report-print-sheet col.control-units-col{width:7%}
+.report-print-sheet col.control-bales-col{width:10%}
+.report-print-sheet th,.report-print-sheet td{height:14pt;min-height:14pt;border:.6pt solid #444;padding:1.2pt 3pt;color:#111;background:#fff;vertical-align:middle;font-weight:400}
+.report-print-sheet thead th{height:15pt;font-weight:700;text-align:center}
+.report-print-sheet tbody td:first-child{text-align:center}
+.report-print-sheet .print-checkbox{display:inline-block;width:9pt;height:9pt;border:.7pt solid #333;vertical-align:middle}
+.report-print-sheet .control-qty{text-align:center;white-space:nowrap}
+.report-print-sheet tfoot td{font-weight:700}
+.report-print-sheet tfoot td:nth-child(3){text-align:right}
+.report-print-sheet tfoot td:last-child{text-align:center}
+@media screen{body{padding:18mm}}
+</style></head><body>${reportHtml}</body></html>`);
+    printWindow.document.close();
+    printWindow.focus();
+    printWindow.onload=()=>{printWindow.focus();printWindow.print();printWindow.onafterprint=()=>printWindow.close();};
   };
   const openLabel=()=>open("label",{recipient_name:"",route_code:"X",label_date:new Date(new Date().getTime()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),transport:"",dni_cuit:"",address:"",locality:"",postal_code:"",phone:"",email:"",bale_count:"",declared_value:""});
   const selectLabelRecipient=name=>{
@@ -286,7 +317,7 @@ export default function App(){
           {reportItems.map(i=><tr key={i.id}><td className="control-check-cell"><span className="print-checkbox"></span></td><td>{i.product.code||""}</td><td>{i.product.name}</td><td className="control-qty">{fmt(i.ready||0)}</td><td className="control-qty">{fmt(i.baleCount||0)}</td></tr>)}
           {blankRows.map(row=><tr key={row.id} className="control-blank-row"><td><span className="print-checkbox"></span></td><td></td><td></td><td></td><td></td></tr>)}
         </tbody>
-        <tfoot><tr><td></td><td></td><td></td><th>Total</th><th className="control-qty">{fmt(totalBales||0)}</th></tr></tfoot>
+        <tfoot><tr><td></td><td></td><td className="control-total-label">Total</td><td></td><td className="control-qty">{fmt(totalBales||0)}</td></tr></tfoot>
       </table>
     </div>;
   };

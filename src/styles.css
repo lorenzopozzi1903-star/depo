@@ -88,41 +88,62 @@
 }
 
 
-/* TEXTIL ONLINE ROSARIO v9 - formato compacto único para todos los informes */
+/* TEXTIL ONLINE ROSARIO v10 - impresión fiel a Control_de_mercaderia_corregido.pdf */
 @media print{
-  @page{size:A4 portrait;margin:10mm 12mm}
+  @page{size:A4 portrait;margin:22mm 24mm}
   body.printing-report .report-print-sheet{
+    display:block!important;
     width:100%!important;
     margin:0!important;
     padding:0!important;
     color:#111!important;
+    background:#fff!important;
     font-family:Arial,Helvetica,sans-serif!important;
     page-break-inside:avoid!important;
+    break-inside:avoid!important;
   }
   body.printing-report .report-print-sheet h1{
-    font-size:10pt!important;
+    margin:0 0 5mm!important;
+    padding:0!important;
+    color:#111!important;
+    background:#fff!important;
+    font-size:12pt!important;
     line-height:1.2!important;
     font-weight:700!important;
     text-transform:uppercase!important;
-    margin:0 0 3mm!important;
   }
   body.printing-report .report-print-sheet h2{
-    font-size:7pt!important;
+    margin:0 0 4mm!important;
+    padding:0!important;
+    color:#111!important;
+    background:#fff!important;
+    font-size:9pt!important;
     line-height:1.2!important;
     font-weight:700!important;
-    margin:0 0 1.5mm!important;
   }
   body.printing-report .report-print-sheet table{
     width:100%!important;
-    table-layout:fixed!important;
+    margin:0!important;
+    padding:0!important;
     border-collapse:collapse!important;
-    font-size:6pt!important;
-    line-height:1.12!important;
+    table-layout:fixed!important;
+    background:#fff!important;
+    color:#111!important;
+    font-size:7pt!important;
+    line-height:1.15!important;
   }
+  body.printing-report .report-print-sheet col.control-check-col{width:6%!important}
+  body.printing-report .report-print-sheet col.control-code-col{width:11%!important}
+  body.printing-report .report-print-sheet col.control-product-col{width:68%!important}
+  body.printing-report .report-print-sheet col.control-units-col{width:7%!important}
+  body.printing-report .report-print-sheet col.control-bales-col{width:8%!important}
   body.printing-report .report-print-sheet th,
   body.printing-report .report-print-sheet td{
-    border:0.25pt solid #999!important;
-    padding:0.65mm 1mm!important;
+    height:4.5mm!important;
+    min-height:4.5mm!important;
+    box-sizing:border-box!important;
+    border:0.6pt solid #555!important;
+    padding:0.6mm 1mm!important;
     color:#111!important;
     background:#fff!important;
     text-align:left!important;
@@ -130,47 +151,49 @@
     font-weight:400!important;
   }
   body.printing-report .report-print-sheet thead th{
-    color:#555!important;
-    background:#fff!important;
-    font-size:5.5pt!important;
-    font-weight:400!important;
-  }
-  body.printing-report .report-print-sheet .control-check-head,
-  body.printing-report .report-print-sheet .control-check-cell{
-    width:9mm!important;
+    height:5mm!important;
+    font-size:7pt!important;
+    font-weight:700!important;
     text-align:center!important;
   }
-  body.printing-report .report-print-sheet .control-code{width:25mm!important}
-  body.printing-report .report-print-sheet .control-product{width:auto!important}
-  body.printing-report .report-print-sheet .control-units{width:13mm!important;text-align:center!important}
-  body.printing-report .report-print-sheet .control-bales{width:13mm!important;text-align:center!important}
-  body.printing-report .report-print-sheet .control-qty{
-    width:13mm!important;
+  body.printing-report .report-print-sheet thead th:nth-child(3){text-align:center!important}
+  body.printing-report .report-print-sheet .control-check-cell,
+  body.printing-report .report-print-sheet tbody td:first-child{
     text-align:center!important;
-    white-space:nowrap!important;
   }
   body.printing-report .report-print-sheet .print-checkbox{
     display:inline-block!important;
-    width:2.5mm!important;
-    height:2.5mm!important;
-    border:0.6pt solid #333!important;
+    width:3mm!important;
+    height:3mm!important;
+    border:0.7pt solid #222!important;
     vertical-align:middle!important;
+  }
+  body.printing-report .report-print-sheet .control-qty{
+    text-align:center!important;
+    white-space:nowrap!important;
   }
   body.printing-report .report-print-sheet tfoot th,
   body.printing-report .report-print-sheet tfoot td{
-    font-size:5.5pt!important;
+    height:4.5mm!important;
     font-weight:700!important;
     background:#fff!important;
-    color:#111!important;
   }
-  body.printing-report .report-print-sheet tfoot th:nth-child(3){text-align:right!important}
-  body.printing-report .report-print-sheet .control-signatures{
-    display:none!important;
-  }
+  body.printing-report .report-print-sheet tfoot th:nth-child(4){text-align:right!important}
+  body.printing-report .report-print-sheet .control-signatures{display:none!important}
+  body.printing-report .topbar,
+  body.printing-report .footer,
+  body.printing-report .main>.page-heading,
+  body.printing-report .main>.collection-nav,
+  body.printing-report .main>.tabs,
+  body.printing-report .no-print,
   body.printing-report .report-summary,
   body.printing-report .report-general,
   body.printing-report .buyer-report-heading,
   body.printing-report .buyer-report>p,
   body.printing-report .report-section-title,
   body.printing-report .report-bale{display:none!important}
+  body.printing-report:not(.printing-buyer) .buyer-report{display:none!important}
+  body.printing-report.printing-buyer .report-print-sheet.general{display:none!important}
+  body.printing-report.printing-buyer .buyer-report{display:none!important}
+  body.printing-report.printing-buyer .buyer-report:not(.print-hidden){display:block!important;border:0!important;margin:0!important;padding:0!important}
 }

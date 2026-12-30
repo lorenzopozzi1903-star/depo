@@ -274,14 +274,22 @@ export default function App(){
   const formatLabelDate=value=>value?new Date(`${value}T12:00:00`).toLocaleDateString("es-AR"):"";
   const formatReportDate=value=>value?new Date(`${value}T12:00:00`).toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit"}):"";
   const formatTodayReportDate=()=>new Date().toLocaleDateString("es-AR",{day:"2-digit",month:"2-digit"});
-  const renderControlSheet=(title,its,totalBales,kind="buyer")=><div className={`report-print-sheet ${kind}`}>
-    <h1>{title}</h1><h2>CONTROL DE MERCADERÍA</h2>
-    <table><thead><tr><th className="control-check-head">Control</th><th className="control-code">Código</th><th className="control-product">Producto</th><th className="control-units">Unid.</th><th className="control-bales">Bultos</th></tr></thead>
-      <tbody>{its.filter(i=>Number(i.ready)>0).map(i=><tr key={i.id}><td className="control-check-cell"><span className="print-checkbox"></span></td><td>{i.product.code||""}</td><td>{i.product.name}</td><td className="control-qty">{fmt(i.ready||0)}</td><td className="control-qty">{fmt(i.baleCount||0)}</td></tr>)}</tbody>
-      <tfoot><tr><td></td><td></td><th>Total:</th><th className="control-qty">{fmt(its.reduce((sum,i)=>sum+Number(i.ready||0),0))}</th><th className="control-qty">{fmt(totalBales||0)}</th></tr></tfoot>
-    </table>
-    <div className="control-signatures"><span>Controló:</span><span>Firma:</span></div>
-  </div>;
+  const renderControlSheet=(title,its,totalBales,kind="buyer")=>{
+    const reportItems=its.filter(i=>Number(i.ready)>0);
+    const blankRows=Array.from({length:Math.max(0,6-reportItems.length)},(_,index)=>({id:`blank-${index}`}));
+    return <div className={`report-print-sheet ${kind}`}>
+      <h1>{title}</h1><h2>CONTROL DE MERCADERÍA</h2>
+      <table>
+        <colgroup><col className="control-check-col"/><col className="control-code-col"/><col className="control-product-col"/><col className="control-units-col"/><col className="control-bales-col"/></colgroup>
+        <thead><tr><th aria-label="Control"></th><th>Código</th><th>Producto</th><th>Cant.</th><th>Bultos</th></tr></thead>
+        <tbody>
+          {reportItems.map(i=><tr key={i.id}><td className="control-check-cell"><span className="print-checkbox"></span></td><td>{i.product.code||""}</td><td>{i.product.name}</td><td className="control-qty">{fmt(i.ready||0)}</td><td className="control-qty">{fmt(i.baleCount||0)}</td></tr>)}
+          {blankRows.map(row=><tr key={row.id} className="control-blank-row"><td><span className="print-checkbox"></span></td><td></td><td></td><td></td><td></td></tr>)}
+        </tbody>
+        <tfoot><tr><td></td><td></td><td></td><th>Total</th><th className="control-qty">{fmt(totalBales||0)}</th></tr></tfoot>
+      </table>
+    </div>;
+  };
   const renderBaleCard=b=><article className="bale-card" key={b.id}><div className="bale-head"><div className="bale-icon"><Boxes size={18}/></div><div><strong>{b.name}</strong><span>{b.lines.length} productos · {b.status||"abierto"}</span></div><div className="bale-tools"><button className="tiny-edit" onClick={()=>editBale(b)}><Pencil size={13}/> Editar</button><button className="tiny-edit" onClick={()=>toggleBaleStatus(b)}>{b.status==="finalizado"?"Reabrir":"Finalizar"}</button><button className="tiny-edit danger" onClick={()=>deleteBale(b)}><Trash2 size={14}/></button></div></div>{b.lines.map(l=><div className="bale-line" key={l.id}><span>{l.product.name}</span><b>{fmt(l.quantity)}</b></div>)}<button className="add-bale-line" onClick={()=>openLine(b)}><CirclePlus size={15}/> Agregar producto</button></article>;
 
   if(!db)return <div className="app-shell"><main className="panel"><h1>Configurá Supabase</h1><p>Completá VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY en .env.</p></main></div>;
